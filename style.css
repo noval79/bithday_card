@@ -1,0 +1,326 @@
+:root {
+    --primary-gold: #d4af37;
+    --paper-color: #fffdf0;
+    --wood-dark: #5d4037;
+    --wood-light: #8d6e63;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- HALAMAN 1: AMPLOP (TIDAK BERUBAH) --- */
+#page1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://img.freepik.com/free-photo/brown-wooden-textured-flooring-background_53876-128522.jpg');
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+.header-text {
+    color: black;
+    background-color: var(--paper-color);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transform: rotate(-2deg);
+    position: relative;
+}
+
+.header-text::before, .header-text::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    width: 0; 
+    height: 0; 
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent; 
+}
+
+/* Amplop CSS */
+.envelope-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #f3e5ab;
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.envelope::after { 
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 150px 100px 150px;
+    border-color: transparent transparent #e6d69e transparent;
+}
+
+.envelope::before { 
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 100px 150px 100px 150px;
+    border-color: transparent #f8f1d3 transparent #f8f1d3;
+    z-index: 2;
+}
+
+.flap { 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 110px 150px 0 150px;
+    border-color: #dec886 transparent transparent transparent;
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.6s;
+}
+
+.open-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    background: white;
+    color: var(--wood-dark);
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    border: 2px solid var(--primary-gold);
+    box-shadow: 0 0 15px var(--primary-gold);
+    cursor: pointer;
+}
+
+/* Animasi Bintang Jatuh Hal 1 */
+.star {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+/* --- HALAMAN 2: SURAT (UPDATE BARU) --- */
+#page2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Background Pink Nuansa Bunga */
+    background: linear-gradient(to bottom, #ffc3a0, #ffafbd);
+    
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+    overflow: hidden; /* Penting agar kue jatuh tidak bikin scroll */
+}
+
+.paper {
+    width: 85%;
+    max-width: 400px;
+    height: 80%;
+    background-color: var(--paper-color);
+    
+    /* PERUBAHAN DI SINI: */
+    /* URL pertama adalah tekstur kertas (lapisan atas) */
+    /* URL kedua adalah gambar kue.png kamu (lapisan bawah) */
+    background-image: 
+        url("https://www.transparenttextures.com/patterns/cream-paper.png"), 
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), /* Lapisan putih transparan agar tulisan tetap terbaca */
+        url('bg.jpg'); 
+
+    /* Mengatur posisi dan ukuran background */
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-position: center;
+    background-size: auto, cover, cover; /* 'cover' membuat gambar kue memenuhi kertas */
+    
+    padding: 30px 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid var(--primary-gold);
+}
+
+/* Dekorasi Sudut Bunga (Menggantikan SALE) */
+.corner-decoration {
+    position: absolute;
+    width: 50px; /* Sedikit diperbesar agar bunganya jelas */
+    height: 50px;
+    
+    /* URL Gambar Bunga Pink (Sakura) */
+    background-image: url('sakura.png');
+    
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.8; /* Sedikit lebih jelas warnanya */
+}
+
+/* Mengatur rotasi agar bunga terlihat natural di setiap sudut */
+.top-left { top: 10px; left: 10px; transform: rotate(-45deg); }
+.top-right { top: 10px; right: 10px; transform: rotate(45deg); }
+.bottom-left { bottom: 10px; left: 10px; transform: rotate(-135deg); }
+.bottom-right { bottom: 10px; right: 10px; transform: rotate(135deg); }
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--primary-gold);
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--wood-dark);
+    font-size: 1.2rem;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.age {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #888;
+    margin: 10px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 5px 0;
+    display: inline-block;
+}
+
+.message {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+.footer {
+    font-weight: bold;
+    color: var(--wood-dark);
+    margin-top: auto;
+}
+
+.footer span {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--primary-gold);
+}
+
+/* --- ANIMASI --- */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.hidden { display: none; }
+.fade-out { opacity: 0; transform: scale(1.5); pointer-events: none; }
+
+/* ANIMASI KUE JATUH */
+.falling-cake {
+    position: absolute;
+    top: -60px; /* Mulai dari atas layar */
+    z-index: 1; /* Di belakang kertas */
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+@keyframes cakeFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(180deg); opacity: 0.3; }
+}
+
+/* --- STYLE UNTUK REMINDER BUBBLE --- */
+#reminderBubble {
+    position: absolute;
+    top: 70%; /* Muncul di bawah amplop */
+    background-color: white;
+    color: var(--wood-dark);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 2px solid var(--primary-gold);
+    z-index: 10;
+    animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    
+    /* Panah kecil di atas bubble */
+    display: none; /* Awalnya disembunyikan */
+}
+
+/* Membuat segitiga kecil (panah) di atas bubble */
+#reminderBubble::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent var(--primary-gold) transparent;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
